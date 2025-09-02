@@ -1,0 +1,52 @@
+﻿@page
+@model PaginasRazorDB.Pages.IndexModel
+
+@{
+    ViewData["Title"] = "Tareas";
+}
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">📋 Lista de Tareas</h1>
+
+    <p class="text-end">
+        <a class="btn btn-primary" asp-page="Create">➕ Nueva Tarea</a>
+    </p>
+
+    <table class="table table-hover table-bordered align-middle shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Tarea[0].nombreTarea)</th>
+                <th>@Html.DisplayNameFor(model => model.Tarea[0].fechaVencimiento)</th>
+                <th>@Html.DisplayNameFor(model => model.Tarea[0].estado)</th>
+                <th>@Html.DisplayNameFor(model => model.Tarea[0].idUsuario)</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Tarea)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.nombreTarea)</td>
+                    <td>@Html.DisplayFor(modelItem => item.fechaVencimiento)</td>
+                    <td>
+                        @if (item.estado == "Completado")
+                        {
+                            <span class="badge bg-success">✅ @item.estado</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">⏳ @item.estado</span>
+                        }
+                    </td>
+                    <td>@Html.DisplayFor(modelItem => item.idUsuario)</td>
+                    <td class="text-center">
+                        <a class="btn btn-sm btn-warning" asp-page="./Edit" asp-route-id="@item.Id">✏️ Editar</a>
+                        <a class="btn btn-sm btn-info" asp-page="./Details" asp-route-id="@item.Id">🔍 Detalles</a>
+                        <a class="btn btn-sm btn-danger" asp-page="./Delete" asp-route-id="@item.Id">🗑️ Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

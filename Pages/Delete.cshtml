@@ -1,0 +1,59 @@
+﻿@page
+@model PaginasRazorDB.Pages.DeleteModel
+
+@{
+    ViewData["Title"] = "Eliminar Tarea";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg border-danger">
+        <div class="card-header bg-danger text-white">
+            <h3 class="mb-0">⚠️ Confirmar eliminación</h3>
+        </div>
+        <div class="card-body">
+            <p class="text-muted">
+                ¿Estás seguro de que deseas eliminar esta tarea? Esta acción no se puede deshacer.
+            </p>
+
+            <dl class="row">
+                <dt class="col-sm-3 fw-bold">Nombre de la tarea:</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Tarea.nombreTarea)</dd>
+
+                <dt class="col-sm-3 fw-bold">Fecha de vencimiento:</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Tarea.fechaVencimiento)</dd>
+
+                <dt class="col-sm-3 fw-bold">Estado:</dt>
+                <dd class="col-sm-9">
+                    @if (Model.Tarea.estado == "Completada")
+                    {
+                        <span class="badge bg-success">Completada</span>
+                    }
+                    else if (Model.Tarea.estado == "Pendiente")
+                    {
+                        <span class="badge bg-warning text-dark">Pendiente</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">@Model.Tarea.estado</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3 fw-bold">Usuario asignado:</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Tarea.idUsuario)</dd>
+            </dl>
+        </div>
+
+        <div class="card-footer text-end">
+            <form method="post" class="d-inline">
+                <input type="hidden" asp-for="Tarea.Id" />
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash"></i> Eliminar
+                </button>
+            </form>
+            <a asp-page="./Index" class="btn btn-secondary ms-2">
+                <i class="bi bi-arrow-left"></i> Cancelar
+            </a>
+        </div>
+    </div>
+</div>
+

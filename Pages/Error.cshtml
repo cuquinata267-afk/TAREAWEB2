@@ -1,0 +1,36 @@
+﻿@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="container mt-5">
+    <div class="alert alert-danger shadow-lg rounded" role="alert">
+        <h1 class="fw-bold">🚨 Ha ocurrido un error</h1>
+        <p class="mb-4">Ocurrió un problema al procesar tu solicitud. Por favor, inténtalo de nuevo más tarde.</p>
+
+        @if (Model.ShowRequestId)
+        {
+            <p>
+                <strong>ID de solicitud:</strong>
+                <code>@Model.RequestId</code>
+            </p>
+        }
+    </div>
+
+    <div class="card mt-4 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">🔧 Modo de desarrollo</h5>
+            <p class="card-text">
+                Si estás en <strong>entorno de desarrollo</strong>, puedes ver más detalles del error.
+                <br />
+                Para habilitarlo, establece la variable de entorno:
+            </p>
+            <pre><code>ASPNETCORE_ENVIRONMENT=Development</code></pre>
+            <p class="text-muted">
+                ⚠️ No uses el entorno <strong>Development</strong> en producción, ya que puede exponer información sensible.
+            </p>
+        </div>
+    </div>
+</div>
+

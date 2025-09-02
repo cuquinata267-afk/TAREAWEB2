@@ -1,0 +1,54 @@
+﻿@page
+@model PaginasRazorDB.Pages.DetailsModel
+
+@{
+    ViewData["Title"] = "Detalles de la Tarea";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">Detalles de la Tarea</h3>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3 fw-bold">
+                    @Html.DisplayNameFor(model => model.Tarea.nombreTarea)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Tarea.nombreTarea)
+                </dd>
+
+                <dt class="col-sm-3 fw-bold">
+                    @Html.DisplayNameFor(model => model.Tarea.fechaVencimiento)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Tarea.fechaVencimiento)
+                </dd>
+
+                <dt class="col-sm-3 fw-bold">
+                    @Html.DisplayNameFor(model => model.Tarea.estado)
+                </dt>
+                <dd class="col-sm-9">
+                    <span class="badge
+                        @(Model.Tarea.estado == "Completada" ? "bg-success" :
+                                                    Model.Tarea.estado == "Pendiente" ? "bg-warning text-dark" : "bg-secondary")">
+                        @Html.DisplayFor(model => model.Tarea.estado)
+                    </span>
+                </dd>
+
+                <dt class="col-sm-3 fw-bold">
+                    @Html.DisplayNameFor(model => model.Tarea.idUsuario)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Tarea.idUsuario)
+                </dd>
+            </dl>
+        </div>
+        <div class="card-footer text-end">
+            <a asp-page="./Edit" asp-route-id="@Model.Tarea.Id" class="btn btn-sm btn-warning">✏️ Editar</a>
+            <a asp-page="./Index" class="btn btn-sm btn-secondary">⬅️ Volver</a>
+        </div>
+    </div>
+</div>
+
